@@ -1,6 +1,6 @@
 ## Usage
 
-All you have to do in order to make a model translatable is to have it use the `MisaNeopix\LaravelModelTranslation\Translates` trait.
+All you have to do in order to make a model translatable is to have it use the `WeAreNeopix\LaravelModelTranslation\Translates` trait.
 This trait enhances your model and alters its inner workings to allow you to store translations for them, and minimally affect the way
 you use the models. 
 
@@ -75,7 +75,7 @@ you have to create a `$translatable` array on your model which holds the names o
 ```php
 class Article extends Model
 {
-    use MisaNeopix\LaravelModelTranslation\Translates;
+    use WeAreNeopix\LaravelModelTranslation\Translates;
 
     protected $translatable = [
         'title', 'body'    
@@ -179,7 +179,7 @@ you should implement it and store the value in the `$attributes` array as you wo
 ```php
 class Article extends Model
 {
-    use MisaNeopix\LaravelModelTranslation\Translates;
+    use WeAreNeopix\LaravelModelTranslation\Translates;
     
     public function setTitleAttribute($originalTitle)
     {
