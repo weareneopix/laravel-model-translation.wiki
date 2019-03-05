@@ -10,7 +10,7 @@ driver stores the translations in JSON files in a predefined structure on the fi
 ### The JSON driver
 
 The JSON driver is the simplest one to use as it requires no setup whatsoever. It is preconfigured as the default driver, and after installing the package via Composer you may instantly inject the 
-`MisaNeopix\LaravelModelTranslation\Translates` trait into the models you want to make translatable and use it.  
+`WeAreNeopix\LaravelModelTranslation\Translates` trait into the models you want to make translatable and use it.  
 
 By default, it will store the translation files and folders in your `storage/app/translations` directory, but you are free to change this setting in the configuration file.
 It is advised that you do not stray from your `storage/app` folder when storing translations as this could provoke unnecessary implications, 
@@ -36,7 +36,7 @@ The MySQL driver is simple to use and is really simple to setup in applications 
 To publish the migrations simply call the following command:
 
 ```bash
-php artisan vendor:publish --provider="MisaNeopix\LaravelModelTranslation\ModelTranslationServiceProvider" --tag=migrations
+php artisan vendor:publish --provider="WeAreNeopix\LaravelModelTranslation\ModelTranslationServiceProvider" --tag=migrations
 ```
 
 After running this command you should have a new migration in your migrations folder with this structure:
@@ -109,8 +109,8 @@ Creating a driver-based approach without a way to create and plug your own drive
 
 #### Implementing the contract
 
-All that it takes to create your own driver is that you implement the `MisaNeopix\LaravelModelTranslation\Contracts\TranslationDriver` contract and extend the 
-`MisaNeopix\LaravelModelTranslation\TranslationManager` with your shiny new translation driver.
+All that it takes to create your own driver is that you implement the `WeAreNeopix\LaravelModelTranslation\Contracts\TranslationDriver` contract and extend the 
+`WeAreNeopix\LaravelModelTranslation\TranslationManager` with your shiny new translation driver.
 
 All the methods the contract imposes are thoroughly described in the contract itself, but here is a list of the methods you need to implement:
 
@@ -201,7 +201,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\TranslationDrivers\MongoTranslationDriver;
-use MisaNeopix\LaravelModelTranslation\Translation;
+use WeAreNeopix\LaravelModelTranslation\Translation;
 
 class AppServiceProvider extends ServiceProvider
 {
