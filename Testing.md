@@ -7,7 +7,7 @@ and also doesn't rely on any external permanent storage systems but keeps everyt
 
 ```php
 use Tests\TestCase;
-use MisaNeopix\LaravelModelTranslation\Translation;
+use WeAreNeopix\LaravelModelTranslation\Translation;
 
 class OmniTest extends TestCase
 {
