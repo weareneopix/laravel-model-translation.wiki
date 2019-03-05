@@ -3,7 +3,7 @@
 You can install the package via composer:
 
 ``` bash
-composer require misa-neopix/laravel-model-translation
+composer require we-are-neopix/laravel-model-translation
 ```
 
 This will download and install the package. The package supports Laravel's automatic package discovery, so the package's service provider will be 
@@ -12,7 +12,7 @@ automatically registered.
 After installing via Composer, you should publish the configuration file using this command:
 
 ```bash
-php artisan vendor:publish --provider="MisaNeopix\LaravelModelTranslation\ModelTranslationServiceProvider" --tag=config
+php artisan vendor:publish --provider="WeAreNeopix\LaravelModelTranslation\ModelTranslationServiceProvider" --tag=config
 ```
 
 This will copy the `translation.php` configuration file to your `config` folder.
