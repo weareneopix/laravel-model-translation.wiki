@@ -25,7 +25,14 @@ however if you know what you doing are there are no restrictions in the package 
     /*
      * The path where the translation JSON's should be stored
      */
-    'base_path' => storage_path('app/translations') // Specify your desired location on the filesystem here
+    'base_path' => storage_path('app/translations'), // Specify your desired location on the filesystem here
+
+    /*
+    * Define whether you want to cache which models are available in which languages using the language-model JSON map.
+    * This significantly reduces the execution time of the JSONTranslationDriver::getModelsAvailableInLanguage() method
+    * and the inLanguage() scope that relies on the before-mentioned * The cost of this improvement is slightly slower write operations and a meagerly larger storage * however writing to the cache will be queued if you have a queue configured and the increase in storage requirement is negligible.
+    */
+    'cache' => true,
 
 ],
 ```
@@ -40,10 +47,17 @@ If we had a `Model` called `WeAreNeopix\LaravelModelTranslation\Article` and its
 ├── translation
 │   ├── weareneopix-laravelmodeltranslation-article
 │   │   ├── 3
-|   |   |   ├── en.json
-|   |   |   ├── es.json
-|   |   |   ├── sw.json
+│   │   │   ├── en.json
+│   │   │   ├── es.json
+│   │   │   ├── sw.json
 ```
+
+This kind of filesystem structure makes deducing which models are available in a particular language complicated and expensive. To gather the mentioned piece of information, it is necessary that we iterate through all of the instances that have any translations and check whether they have a file for the requested language. This operation is costly both time and resource wise.
+
+To avoid performing such a operation, it is possible to cache a map of all the models that are available in a particular language. This feature significantly reduces the time required for returning all the models available in a particular language at the price of slightly slower write operations, and a meagerly higher storage memory consumption. If you have a queue configured, the caching of the map will be handled asynchronously. 
+
+This feature is enabled by default, but if you wanted to opt out you should simply change the `cache` option in the configuration file to false:
+
 ### The MySQL driver
 
 The MySQL driver is simple to use and is really simple to setup in applications which already contain a MySQL database. Before using this driver you are required to publish and then run the migrations that come with this package.
