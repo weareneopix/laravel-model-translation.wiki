@@ -14,7 +14,7 @@ The JSON driver is the simplest one to use as it requires no setup whatsoever. I
 
 By default, it will store the translation files and folders in your `storage/app/translations` directory, but you are free to change this setting in the configuration file.
 It is advised that you do not stray from your `storage/app` folder when storing translations as this could provoke unnecessary implications, 
-however if you know what you are there are no restrictions in the package that would stop you.  
+however if you know what you doing are there are no restrictions in the package that would stop you.  
 
 ```php
 /*
@@ -30,6 +30,20 @@ however if you know what you are there are no restrictions in the package that w
 ],
 ```
 
+#### Caching the language-model map
+
+The JSON driver stores JSON objects of translations named by the language the translation belongs to. The language files are located in a folder named after the identifier of the instance the model the translations belong to, and that folder is a subfolder of the model identifier that the instance belongs to, e.g. the class name.
+
+If we had a `Model` called `WeAreNeopix\LaravelModelTranslation\Article` and its instance with the ID of 3, which was translated into English, Spanish and Swahili, this is what you translation storage tree would look like:
+
+```bash
+├── translation
+│   ├── weareneopix-laravelmodeltranslation-article
+│   │   ├── 3
+|   |   |   ├── en.json
+|   |   |   ├── es.json
+|   |   |   ├── sw.json
+```
 ### The MySQL driver
 
 The MySQL driver is simple to use and is really simple to setup in applications which already contain a MySQL database. Before using this driver you are required to publish and then run the migrations that come with this package.
