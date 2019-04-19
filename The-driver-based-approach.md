@@ -58,6 +58,27 @@ To avoid performing such a operation, it is possible to cache a map of all the m
 
 This feature is enabled by default, but if you wanted to opt out you should simply change the `cache` option in the configuration file to false:
 
+```php
+/*
+ * The configuration for the 'json' Laravel Model Translation driver.
+ */
+'json' => [
+
+    /*
+     * The path where the translation JSON's should be stored
+     */
+    'base_path' => storage_path('app/translations'), // Specify your desired location on the filesystem here
+
+    /*
+    * Define whether you want to cache which models are available in which languages using the language-model JSON map.
+    * This significantly reduces the execution time of the JSONTranslationDriver::getModelsAvailableInLanguage() method
+    * and the inLanguage() scope that relies on the before-mentioned * The cost of this improvement is slightly slower write operations and a meagerly larger storage * however writing to the cache will be queued if you have a queue configured and the increase in storage requirement is negligible.
+    */
+    'cache' => true, // <---Change this to false---
+
+],
+```
+
 ### The MySQL driver
 
 The MySQL driver is simple to use and is really simple to setup in applications which already contain a MySQL database. Before using this driver you are required to publish and then run the migrations that come with this package.
